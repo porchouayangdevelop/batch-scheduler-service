@@ -1,0 +1,16 @@
+spring:
+  datasource:
+    url: jdbc:mariadb://10.151.146.164:3306/jgp
+    username: jgp
+    password: Dba22@Apb2024
+    driver-class-name: org.mariadb.jdbc.Driver
+
+    hikari:
+      idle-timeout: 10000
+      connection-timeout: 40000
+      max-lifetime: 100000
+      maximum-pool-size: 10
+      minimum-idle: 5
+server:
+  servlet:
+    context-path: /api/v1/uat/scheduler/eod

@@ -1,0 +1,64 @@
+package com.cbs.scheduler_batch_eod.configs;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Primary;
+import org.springframework.jdbc.datasource.DriverManagerDataSource;
+
+import javax.sql.DataSource;
+import java.sql.Connection;
+
+@Configuration
+public class DatabaseConfig {
+
+  @Value("${spring.datasource.username}")
+  private String username;
+
+  @Value("${spring.datasource.password}")
+  private String password;
+
+  @Value("${spring.datasource.driver-class-name}")
+  private String driver;
+
+  @Value("${spring.datasource.url}")
+  private String url;
+
+  @Value("${spring.datasource.secondary.url}")
+  private String secondaryUrl;
+
+  @Value("${spring.datasource.secondary.username}")
+  private String secondaryUsername;
+
+  @Value("${spring.datasource.secondary.password}")
+  private String secondaryPassword;
+
+  private Connection connection;
+
+
+  // primary datasource
+  @Bean(name = "primaryDataSource")
+  @Primary
+  public DataSource dataSource() {
+    DriverManagerDataSource dataSource = new DriverManagerDataSource();
+
+    dataSource.setDriverClassName(driver);
+    dataSource.setUrl(url);
+    dataSource.setUsername(username);
+    dataSource.setPassword(password);
+    return dataSource;
+  }
+
+
+  @Bean(name = "secondaryDataSource")
+  public DataSource secondDataSource() {
+    DriverManagerDataSource dataSource = new DriverManagerDataSource();
+
+    dataSource.setDriverClassName(driver);
+    dataSource.setUrl(secondaryUrl);
+    dataSource.setUsername(secondaryUsername);
+    dataSource.setPassword(secondaryPassword);
+    return dataSource;
+  }
+
+}

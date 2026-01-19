@@ -1,0 +1,57 @@
+spring:
+  datasource:
+    url: jdbc:mariadb://10.151.101.135:4008/jgp
+    username: jgp
+    password: 2o24Jgp29@Dba
+    driver-class-name: org.mariadb.jdbc.Driver
+
+    secondary:
+      url: jdbc:mariadb://10.1.11.179:3306/cbs_eod_history_prd
+      username: admin
+      password: cbs@2025
+
+    hikari:
+      idle-timeout: 10000
+      connection-timeout: 40000
+      max-lifetime: 100000
+      maximum-pool-size: 10
+      minimum-idle: 5
+
+  kafka:
+    bootstrap-servers: 10.1.11.179:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      retries: 3
+    consumer:
+      group-id: word-count-group
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      auto-offset-reset: earliest
+      enable-auto-commit: true
+
+    streams:
+      application-id: word-count-app
+      properties:
+        default:
+          keys:
+            serde: org.apache.kafka.common.serialization.Serdes$StringSerde
+          value:
+            serde: org.apache.kafka.common.serialization.Serdes$StringSerde
+        reconnect:
+          backoff:
+            ms: 1000
+            max:
+              ms:10000
+        request:
+          timeout:
+            ms: 30000
+        session:
+          timeout:
+            ms: 30000
+
+
+server:
+  servlet:
+    context-path: /api/v1/prd/scheduler/eod

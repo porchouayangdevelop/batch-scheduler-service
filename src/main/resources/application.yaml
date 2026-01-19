@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: scheduler-batch-eod
+
+  profiles:
+    active: prod
+server:
+  port: 9080
+  address: 0.0.0.0
+logging:
+  charset:
+    console: UTF-8
+  level:
+    kafka: debug
+
+
+
+
